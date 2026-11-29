@@ -30,7 +30,7 @@ public:
     void updateInput(double step = 0.0) {
         m_value = std::clamp(m_value + step, m_min, m_max);
 
-        m_input->setString(fmt::format("{:.{}f}", m_value, m_precision));
+        m_input->setString(fmtNum(m_value, m_precision));
         m_slider->setValue(m_value);
     }
 
@@ -112,7 +112,6 @@ bool NumberInputPopup::init(double defValue, std::string title, ZStringView bg, 
 
     m_impl->m_slider = SliderNode::create([this](auto, float value) {
         m_impl->m_value = value;
-        log::info("hold {}", value);
     });
     m_impl->m_slider->setID("slider");
     m_impl->m_slider->setScale(0.75f);
@@ -122,7 +121,6 @@ bool NumberInputPopup::init(double defValue, std::string title, ZStringView bg, 
 
     m_impl->m_slider->setReleaseCallback([this](auto, float value) {
         this->setValue(value);
-        log::info("rel {}", value);
     });
 
     m_mainLayer->addChildAtPosition(m_impl->m_slider, Anchor::Center, { 0.0f, -20.0f });
