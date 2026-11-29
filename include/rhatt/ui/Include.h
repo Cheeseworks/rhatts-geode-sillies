@@ -5,3 +5,4 @@
 #include "utils.hpp"
 
 #include "nodes/WebSprite.hpp"
+#include "nodes/NumberInputPopup.hpp"
