@@ -204,7 +204,7 @@ void NumberInputPopup::setInputWidth(float width) {
 }
 
 void NumberInputPopup::setCloseButtonColor(CircleBaseColor color) {
-    this->setCloseButtonSpr(CircleButtonSprite::createWithSpriteFrameName("close.png"_spr, 0.875f, color), 0.825f);
+    this->setCloseButtonSpr(CircleButtonSprite::createWithSpriteFrameName("close.png"_gode, 0.875f, color), 0.825f);
 }
 
 void NumberInputPopup::showResetButton(bool show) {
