@@ -13,7 +13,7 @@ void DelegateDirector::loadLevelsFinished(CCArray* search, const char* key, int)
     log::trace("Received finished request with key {}", key);
 
     if (auto const it = m_levelCallbacks.find(key); it != m_levelCallbacks.end()) {
-        auto array = search->asExt<GJGameLevel*>();
+        auto array = search->asExt<GJGameLevel>();
         if (array.empty()) return it->second(Err("No results found"));
 
         it->second(Ok(array[0]));
@@ -22,7 +22,7 @@ void DelegateDirector::loadLevelsFinished(CCArray* search, const char* key, int)
         log::debug("Cleaned up level callback entry for key {}", key);
 
     } else if (auto const it = m_userCallbacks.find(key); it != m_userCallbacks.end()) {
-        auto array = search->asExt<GJUserScore*>();
+        auto array = search->asExt<GJUserScore>();
         if (array.empty()) return it->second(Err("No results found"));
 
         it->second(Ok(array[0]));
@@ -31,7 +31,7 @@ void DelegateDirector::loadLevelsFinished(CCArray* search, const char* key, int)
         log::debug("Cleaned up user callback entry for key {}", key);
 
     } else if (auto const it = m_levelListCallbacks.find(key); it != m_levelListCallbacks.end()) {
-        it->second(Ok(search->asExt<GJGameLevel*>()));
+        it->second(Ok(search->asExt<GJGameLevel>()));
         m_levelListCallbacks.erase(it);
 
         log::debug("Cleaned up level list callback entry for key {}", key);
@@ -121,7 +121,7 @@ void DelegateDirector::getUserListFinished(CCArray* scores, UserListType type) {
     GameLevelManager::sharedState()->m_userListDelegate = nullptr;
 
     if (auto const it = m_userListCallbacks.find(type); it != m_userListCallbacks.end()) {
-        it->second(Ok(scores->asExt<GJUserScore*>()));
+        it->second(Ok(scores->asExt<GJUserScore>()));
         m_userListCallbacks.erase(it);
 
         log::debug("Cleared callback for user list for type {}", (int)type);
@@ -183,7 +183,9 @@ void DelegateDirector::searchUserLevels(int userID, int page, LevelListCallback 
 void DelegateDirector::getUserList(UserListType type, UserListCallback callback) {
     auto glm = GameLevelManager::sharedState();
 
-    if (auto saved = glm->getStoredUserList(type)->asExt<GJUserScore>(); !saved.empty()) return callback(Ok(saved));
+    if (auto saved = glm->getStoredUserList(type)) {
+        if (auto ext = saved->asExt<GJGameLevel>(); !ext.empty()) return callback(Ok(ext));
+    };
 
     m_userListCallbacks[type] = std::move(callback);
 
