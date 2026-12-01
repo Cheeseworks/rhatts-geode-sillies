@@ -13,7 +13,7 @@ SimpleAxisLayout* layout::create(Axis axis, float gap, bool reverse) {
         ->setMainAxisScaling(AxisScaling::Fit)
         ->setCrossAxisScaling(AxisScaling::Fit)
         ->setMainAxisDirection(reverse ? AxisDirection::BackToFront : AxisDirection::FrontToBack)
-        ->setMinRelativeScale(std::nullopt)
+        ->setMinRelativeScale(0.125f)
         ->setMaxRelativeScale(1.0f);
 }
 
