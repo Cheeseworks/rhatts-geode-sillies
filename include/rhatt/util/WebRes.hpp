@@ -4,6 +4,8 @@
 
 #include "../util.hpp"
 
+#include "strings.hpp"
+
 #include <Geode/utils/web.hpp>
 
 namespace cw {
@@ -17,8 +19,9 @@ namespace cw {
         }
     };
 
-    inline std::string operator""_api(const char* str, size_t len) {
-        return url::apiEndpoint(std::string_view{ str, len });
+    template <geode::utils::string::ConstexprString Lit>
+    constexpr auto operator""_api() {
+        return cw::str::internal::join<CW_WEB_BASEURL, '\0', Lit>();
     }
 
     struct WebRes final {

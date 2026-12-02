@@ -40,26 +40,26 @@ namespace cw {
 
 #ifdef CW_GEODE_ID
         namespace internal {
-            // stole this from gode :3c
-            template <size_t N>
-            struct ConcatGeodeID final {
-                static constexpr auto extra = std::size(CW_GEODE_ID);
-                char buffer[extra + N]{};
+            template <ConstexprString Prefix, char Sep, ConstexprString Lit>
+            consteval auto join() {
+                return ConstexprString<>::toLiteral([] {
+                    ConstexprString<> s;
+                    s.push(std::string_view{ Prefix.data(), Prefix.size() });
 
-                constexpr ConcatGeodeID(const char (&pp)[N]) {
-                    std::copy_n(CW_GEODE_ID, extra - 1, buffer);
-                    buffer[extra - 1] = '/';
-                    std::copy_n(pp, N, buffer + extra);
-                }
-            };
+                    if constexpr (Sep != '\0') s.push(Sep);
+                    s.push(std::string_view{ Lit.data(), Lit.size() });
+
+                    return s;
+                });
+            }
         };
 #endif
     };
 };
 
 #ifdef CW_GEODE_ID
-template <cw::str::internal::ConcatGeodeID Str>
+template <geode::utils::string::ConstexprString Lit>
 constexpr auto operator""_gode() {
-    return Str.buffer;
+    return cw::str::internal::join<CW_GEODE_ID, '/', Lit>();
 }
 #endif
