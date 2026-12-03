@@ -19,11 +19,6 @@ namespace cw {
         }
     };
 
-    template <geode::utils::string::ConstexprString Lit>
-    constexpr auto operator""_api() {
-        return cw::str::internal::join<CW_WEB_BASEURL, '\0', Lit>();
-    }
-
     struct WebRes final {
     private:
         json::Value m_payload;
@@ -58,6 +53,11 @@ namespace cw {
         geode::utils::web::WebRequest setBytes(geode::utils::web::WebRequest other, geode::ByteVector data);
     };
 };
+
+template <geode::utils::string::ConstexprString Lit>
+constexpr auto operator""_api() {
+    return cw::str::internal::join<CW_WEB_BASEURL, '\0', Lit>();
+}
 
 template <>
 struct cw::json::Serialize<cw::WebRes> final {
