@@ -7,7 +7,7 @@
 using namespace geode::prelude;
 using namespace cw;
 
-Result<CCPoint> matjson::Serialize<CCPoint>::fromJson(Value const& value) {
+Result<CCPoint> cw::json::Serialize<CCPoint>::fromJson(Value const& value) {
     CCPoint out;
 
     GEODE_UNWRAP_INTO(out.x, value["x"].asFloat());
@@ -16,7 +16,7 @@ Result<CCPoint> matjson::Serialize<CCPoint>::fromJson(Value const& value) {
     return Ok(out);
 }
 
-matjson::Value matjson::Serialize<CCPoint>::toJson(CCPoint const& value) {
+cw::json::Value cw::json::Serialize<CCPoint>::toJson(CCPoint const& value) {
     Value out;
     out["x"] = value.x;
     out["y"] = value.y;
@@ -24,7 +24,7 @@ matjson::Value matjson::Serialize<CCPoint>::toJson(CCPoint const& value) {
     return out;
 }
 
-Result<CCSize> matjson::Serialize<CCSize>::fromJson(Value const& value) {
+Result<CCSize> cw::json::Serialize<CCSize>::fromJson(Value const& value) {
     CCSize out;
 
     GEODE_UNWRAP_INTO(out.width, value["width"].asFloat());
@@ -33,7 +33,7 @@ Result<CCSize> matjson::Serialize<CCSize>::fromJson(Value const& value) {
     return Ok(out);
 }
 
-matjson::Value matjson::Serialize<CCSize>::toJson(CCSize const& value) {
+cw::json::Value cw::json::Serialize<CCSize>::toJson(CCSize const& value) {
     Value out;
     out["width"] = value.width;
     out["height"] = value.height;

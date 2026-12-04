@@ -5,6 +5,7 @@
 #include "../util.hpp"
 
 #include "strings.hpp"
+#include "serializer.hpp"
 
 #include <Geode/utils/web.hpp>
 
