@@ -56,8 +56,13 @@ namespace cw {
 };
 
 template <geode::utils::string::ConstexprString Lit>
-constexpr auto operator""_api() {
+constexpr auto operator""_url() {
     return cw::str::internal::join<CW_WEB_BASEURL, '\0', Lit>();
+}
+
+template <geode::utils::string::ConstexprString Lit>
+constexpr auto operator""_api() {
+    return cw::str::internal::join<CW_WEB_BASEURL "/api", '\0', Lit>();
 }
 
 template <>
