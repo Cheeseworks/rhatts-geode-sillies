@@ -2,7 +2,7 @@
 
 #include <Geode/ui/Button.hpp>
 
-namespace cw::ui {
+namespace cw {
     struct LinkButton final {
         std::string id;
         std::string sprite;

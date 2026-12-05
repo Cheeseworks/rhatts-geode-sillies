@@ -7,13 +7,12 @@
 #include <Geode/ui/GeodeUI.hpp>
 
 using namespace geode::prelude;
-using namespace cw;
 
-FLAlertLayer* ui::showAlert(ZStringView title, std::string content, ZStringView btn1, std::optional<ZStringView> btn2, AlertCallback callback, float width, bool cancelledByEscape) {
+FLAlertLayer* cw::showAlert(ZStringView title, std::string content, ZStringView btn1, std::optional<ZStringView> btn2, AlertCallback callback, float width, bool cancelledByEscape) {
     return createQuickPopup(title, std::move(content), btn1, btn2.value_or(ZStringView{ nullptr }), width, std::move(callback), true, cancelledByEscape);
 }
 
-Button* ui::addHelpButton(CCNode* to, std::string content, bool useMarkdown, float btnScale, CCPoint const& offset) {
+Button* cw::addHelpButton(CCNode* to, std::string content, bool useMarkdown, float btnScale, CCPoint const& offset) {
     auto infoBtn = Button::createWithSpriteFrameName(
         sprites::info,
         [cont = std::move(content), useMarkdown](auto) {
@@ -42,18 +41,18 @@ Button* ui::addHelpButton(CCNode* to, std::string content, bool useMarkdown, flo
     return infoBtn;
 }
 
-ProfilePage* ui::showProfile(int accountID, bool ownProfile) {
+ProfilePage* cw::showProfile(int accountID, bool ownProfile) {
     auto popup = ProfilePage::create(accountID, ownProfile);
     popup->show();
 
     return popup;
 }
 
-Button* ui::createProfileBtn(GJUserScore* user, ZStringView font) {
+Button* cw::createProfileBtn(GJUserScore* user, ZStringView font) {
     return createProfileBtn(user->m_userName, user->m_accountID, font);
 }
 
-Button* ui::createProfileBtn(std::string username, int accountID, ZStringView font) {
+Button* cw::createProfileBtn(std::string username, int accountID, ZStringView font) {
     auto btn = Button::createWithLabel(
         std::move(username),
         font,
@@ -67,7 +66,7 @@ Button* ui::createProfileBtn(std::string username, int accountID, ZStringView fo
     return btn;
 }
 
-FLAlertLayer* ui::popups::showDiscord() {
+FLAlertLayer* cw::popups::showDiscord() {
     return showAlert(
         "Discord Community",
         "Join <cd>Cheeseworks</c>'s <cb>Discord server</c>?\n"
@@ -80,6 +79,6 @@ FLAlertLayer* ui::popups::showDiscord() {
     );
 }
 
-void ui::popups::showSupport() {
+void cw::popups::showSupport() {
     return openSupportPopup(Mod::get());
 }

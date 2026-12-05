@@ -2,7 +2,7 @@
 
 #include "../util/strings.hpp"
 
-namespace cw::ui {
+namespace cw {
     namespace font {
         inline constexpr auto big = "bigFont.fnt";
         inline constexpr auto gold = "goldFont.fnt";

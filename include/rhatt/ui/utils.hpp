@@ -9,7 +9,7 @@
 #include <Geode/binding/ProfilePage.hpp>
 #include <Geode/binding/FLAlertLayer.hpp>
 
-namespace cw::ui {
+namespace cw {
     using AlertCallback = geode::Function<void(FLAlertLayer*, bool)>;
     FLAlertLayer* showAlert(geode::ZStringView title, std::string content, geode::ZStringView btn1, std::optional<geode::ZStringView> btn2 = std::nullopt, AlertCallback callback = nullptr, float width = 350.0f, bool cancelledByEscape = false);
 
@@ -21,6 +21,6 @@ namespace cw::ui {
         void showSupport();
     };
 
-    geode::Button* createProfileBtn(GJUserScore* user, geode::ZStringView font = cw::ui::font::big);
-    geode::Button* createProfileBtn(std::string username, int accountID, geode::ZStringView font = cw::ui::font::big);
+    geode::Button* createProfileBtn(GJUserScore* user, geode::ZStringView font = cw::font::big);
+    geode::Button* createProfileBtn(std::string username, int accountID, geode::ZStringView font = cw::font::big);
 };

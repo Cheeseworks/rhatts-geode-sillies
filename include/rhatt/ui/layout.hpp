@@ -2,7 +2,7 @@
 
 #include <Geode/ui/SimpleAxisLayout.hpp>
 
-namespace cw::ui::layout {
+namespace cw::layout {
     geode::SimpleAxisLayout* createRow(float gap = 5.0f, bool reverse = false);
     geode::SimpleAxisLayout* createColumn(float gap = 5.0f, bool reverse = false);
 
