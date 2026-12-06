@@ -55,7 +55,8 @@ void WebSprite::load(std::string url, LoadCallback callback) {
 
     m_impl->task.spawn(
         fmt::format(
-            "Image web request for agent {}",
+            "Image request {} by agent {}",
+            rng::internal::generateUUID(),
             m_impl->request.getUserAgent().value_or(Mod::get()->getName())
         ),
         loadData(std::move(url)),

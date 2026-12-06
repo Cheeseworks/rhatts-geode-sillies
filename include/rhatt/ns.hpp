@@ -1,7 +1,7 @@
 #pragma once
 
-#include "ui/Include.h"
-
 namespace cw {
+    namespace ui {};
+
     using namespace ::cw::ui;
 };

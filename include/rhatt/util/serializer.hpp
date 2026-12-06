@@ -13,16 +13,16 @@ namespace cw::json {
 };
 
 template <cw::Enum T>
-struct matjson::Serialize<T> {
+struct cw::json::Serialize<T> {
     using U = std::underlying_type_t<T>;
 
-    static geode::Result<T> fromJson(matjson::Value const& value) {
+    static geode::Result<T> fromJson(cw::json::Value const& value) {
         GEODE_UNWRAP_INTO(U out, value.as<U>());
         return geode::Ok((T)out);
     }
 
-    static matjson::Value toJson(T const& value) {
-        return matjson::Value{ (U)value };
+    static cw::json::Value toJson(T const& value) {
+        return cw::json::Value{ (U)value };
     }
 };
 
@@ -36,6 +36,12 @@ template <>
 struct cw::json::Serialize<cocos2d::CCSize> final {
     static geode::Result<cocos2d::CCSize> fromJson(Value const& value);
     static cw::json::Value toJson(cocos2d::CCSize const& value);
+};
+
+template <>
+struct cw::json::Serialize<asp::Duration> final {
+    static geode::Result<asp::Duration> fromJson(Value const& value);
+    static cw::json::Value toJson(asp::Duration const& value);
 };
 
 template <>
