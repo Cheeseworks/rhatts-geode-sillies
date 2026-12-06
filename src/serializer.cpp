@@ -40,3 +40,16 @@ cw::json::Value cw::json::Serialize<CCSize>::toJson(CCSize const& value) {
 
     return out;
 }
+
+Result<asp::SystemTime> cw::json::Serialize<asp::SystemTime>::fromJson(Value const& value) {
+    asp::SystemTime out;
+
+    GEODE_UNWRAP_INTO(auto _utime, value.asUInt());
+    out = asp::SystemTime::fromUnix(_utime);
+
+    return Ok(out);
+}
+
+cw::json::Value cw::json::Serialize<asp::SystemTime>::toJson(asp::SystemTime const& value) {
+    return Value{ value.elapsed().seconds() };
+}

@@ -4,6 +4,8 @@
 
 #include <matjson.hpp>
 
+#include <asp/time/SystemTime.hpp>
+
 #include <Geode/cocos/cocoa/CCGeometry.h>
 
 namespace cw::json {
@@ -34,4 +36,10 @@ template <>
 struct cw::json::Serialize<cocos2d::CCSize> final {
     static geode::Result<cocos2d::CCSize> fromJson(Value const& value);
     static cw::json::Value toJson(cocos2d::CCSize const& value);
+};
+
+template <>
+struct cw::json::Serialize<asp::SystemTime> final {
+    static geode::Result<asp::SystemTime> fromJson(Value const& value);
+    static cw::json::Value toJson(asp::SystemTime const& value);
 };
