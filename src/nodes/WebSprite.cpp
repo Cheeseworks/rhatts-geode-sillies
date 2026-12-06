@@ -50,16 +50,11 @@ void WebSprite::setRequestInfo(web::WebRequest request) {
     m_impl->request = request;
 }
 
-void WebSprite::load(std::string url, LoadCallback callback) {
+void WebSprite::load(std::string url, LoadCallback callback, bool cache) {
     m_impl->callback = std::move(callback);
 
     m_impl->task.spawn(
-        fmt::format(
-            "Image request {} by agent {}",
-            rng::internal::generateUUID(),
-            m_impl->request.getUserAgent().value_or(Mod::get()->getName())
-        ),
-        loadData(std::move(url)),
+        loadData(std::move(url), cache),
         [this](LoadResult res) {
             if (res.isErr()) return m_impl->callback(std::move(res).asErr());
 
@@ -71,7 +66,7 @@ void WebSprite::load(std::string url, LoadCallback callback) {
     );
 }
 
-WebSprite::LoadFuture WebSprite::loadData(std::string url) {
+WebSprite::LoadFuture WebSprite::loadData(std::string url, bool cache) {
     auto req = co_await m_impl->request.get(std::move(url));
     if (req.error()) co_return Err(req.errorMessage());
 

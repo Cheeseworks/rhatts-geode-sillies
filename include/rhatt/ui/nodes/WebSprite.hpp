@@ -25,9 +25,9 @@ namespace cw::ui {
 
         void setRequestInfo(geode::utils::web::WebRequest request);
 
-        void load(std::string url, LoadCallback callback);
+        void load(std::string url, LoadCallback callback, bool cache = true);
 
-        LoadFuture loadData(std::string url);
+        LoadFuture loadData(std::string url, bool cache = true);
 
         void cancelLoad();
 
