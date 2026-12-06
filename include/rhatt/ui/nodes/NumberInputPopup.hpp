@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../../ns.hpp"
+
 #include <Geode/ui/BasedButtonSprite.hpp>
 #include <Geode/ui/Popup.hpp>
 #include <Geode/ui/TextInput.hpp>

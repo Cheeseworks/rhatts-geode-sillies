@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../ns.hpp"
+
 #include <Geode/ui/SimpleAxisLayout.hpp>
 
 namespace cw::layout {

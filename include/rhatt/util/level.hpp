@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../ns.hpp"
+
 #include <Geode/binding/GJGameLevel.hpp>
 
 namespace cw::lvl {

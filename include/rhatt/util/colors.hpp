@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../ns.hpp"
+
 #include <algorithm>
 
 #include <Geode/cocos/include/ccTypes.h>

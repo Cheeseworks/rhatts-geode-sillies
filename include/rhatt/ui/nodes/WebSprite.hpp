@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../../ns.hpp"
+
 #include <Geode/ui/LazySprite.hpp>
 
 namespace cw::ui {

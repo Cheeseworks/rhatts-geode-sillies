@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../ns.hpp"
+
 #include "colors.hpp"
 #include "cursor.hpp"
 #include "DelegateDirector.hpp"

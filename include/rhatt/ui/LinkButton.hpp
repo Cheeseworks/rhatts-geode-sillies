@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../ns.hpp"
+
 #include <Geode/ui/Button.hpp>
 
 namespace cw {

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../ns.hpp"
+
 #include "../Macros.h"
 
 #include "../util.hpp"

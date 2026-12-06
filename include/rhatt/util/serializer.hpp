@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../ns.hpp"
+
 #include "../base/concepts.hpp"
 
 #include <matjson.hpp>

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../ns.hpp"
+
 #include "../util/strings.hpp"
 
 namespace cw {

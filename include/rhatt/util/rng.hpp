@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../ns.hpp"
+
 #include "../ui/utils.hpp"
 
 #include <Geode/utils/random.hpp>

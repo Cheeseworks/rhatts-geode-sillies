@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../ns.hpp"
+
 #include "../base/Singleton.hpp"
 
 #include <Geode/Result.hpp>
