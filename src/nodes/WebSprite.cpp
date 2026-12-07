@@ -58,8 +58,7 @@ void WebSprite::load(std::string url, LoadCallback callback, bool cache) {
         [this](LoadResult res) {
             if (res.isErr()) return m_impl->callback(std::move(res).asErr());
 
-            auto dataSpan = std::move(res).unwrap();
-            m_impl->imgData = ByteVector{ dataSpan.begin(), dataSpan.end() };
+            m_impl->imgData = std::move(res).unwrap();
 
             m_impl->spr->loadFromData(m_impl->imgData);
         }
