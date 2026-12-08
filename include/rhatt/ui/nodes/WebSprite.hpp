@@ -33,9 +33,12 @@ namespace cw::ui {
 
         void cancelLoad();
 
+        void rescaleContainer();
         void resetImage();
 
         geode::utils::web::WebRequest const& getRequestInfo() const noexcept;
         geode::ByteVector getImageData() const noexcept;
+
+        geode::LazySprite* getInner() const noexcept;
     };
 };

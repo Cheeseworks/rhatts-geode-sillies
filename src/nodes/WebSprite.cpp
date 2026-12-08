@@ -77,6 +77,10 @@ void WebSprite::cancelLoad() {
     m_impl->task.cancel();
 }
 
+void WebSprite::rescaleContainer() {
+    if (m_impl->spr) setContentSize(m_impl->spr->getScaledContentSize());
+}
+
 void WebSprite::resetImage() {
     if (m_impl->spr) m_impl->spr->removeFromParent();
 
@@ -100,6 +104,10 @@ web::WebRequest const& WebSprite::getRequestInfo() const noexcept {
 
 geode::ByteVector WebSprite::getImageData() const noexcept {
     return m_impl->imgData;
+}
+
+LazySprite* WebSprite::getInner() const noexcept {
+    return m_impl->spr;
 }
 
 WebSprite* WebSprite::create(CCSize size, bool loadingCircle) {
