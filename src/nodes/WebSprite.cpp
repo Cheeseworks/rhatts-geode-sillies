@@ -56,7 +56,7 @@ void WebSprite::load(std::string url, LoadCallback callback, bool cache) {
     m_impl->task.spawn(
         loadData(std::move(url), cache),
         [this](LoadResult res) {
-            if (res.isErr()) return m_impl->callback(std::move(res).asErr());
+            if (res.isErr() && m_impl->callback) return m_impl->callback(std::move(res).asErr());
 
             m_impl->imgData = std::move(res).unwrap();
 
