@@ -79,6 +79,7 @@ void WebSprite::cancelLoad() {
 
 void WebSprite::rescaleContainer() {
     if (m_impl->spr) setContentSize(m_impl->spr->getScaledContentSize());
+    updateLayout();
 }
 
 void WebSprite::resetImage() {
