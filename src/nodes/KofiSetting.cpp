@@ -41,43 +41,93 @@ SettingNodeV3* KofiSettingV3::createNode(float width) {
 bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width) {
     if (!SettingNodeV3::init(setting, width)) return false;
 
+    setContentHeight(getContentHeight() * 1.675f);
+    updateLayout();
+
+    auto clip = CCClippingNode::create(getChildByType<CCLayerColor>());
+    clip->setAnchorPoint({ 0.5f, 0.5f });
+    clip->setContentSize(getContentSize());
+    clip->setAlphaThreshold(0.0f);
+
+    addChildAtPosition(clip, Anchor::Center);
+
+    auto bg = CCSprite::create(fmt::format("game_bg_{:02}_001.png", rng::get(59, 1)).c_str());
+    bg->setScale(getContentWidth() / bg->getScaledContentWidth());
+    bg->setColor({ 75, 75, 75 });
+    bg->setOpacity(200);
+    bg->setZOrder(-9);
+
+    clip->addChildAtPosition(bg, Anchor::Center, { 0.0f, bg->getScaledContentHeight() * 0.2f });
+
+    auto bgGrad = CCLayerGradient::create({ 165, 82, 154, 125 }, { 51, 45, 49, 125 }, { 45.0f, 45.0f });
+    bgGrad->setAnchorPoint({ 0.5f, 0.5f });
+    bgGrad->ignoreAnchorPointForPosition(false);
+    bgGrad->setContentSize(clip->getContentSize());
+    bgGrad->setBlendFunc({ GL_ONE, GL_ONE_MINUS_SRC_ALPHA });
+    bgGrad->setOpacity(100);
+    bgGrad->setZOrder(-8);
+
+    clip->addChildAtPosition(bgGrad, Anchor::Center);
+
+    auto btnIcon = CCSprite::createWithSpriteFrameName("GJ_bigDiamond_001.png");
+    btnIcon->setScale(0.75f);
+
+    auto btnSpr = ButtonBackgroundSprite::createWithNodeLabel(
+        btnIcon,
+        "Support me on Ko-fi!",
+        cw::font::gold,
+        "GJ_button_03.png"
+    );
+    btnSpr->setPadding(Padding{ 1.25f, 8.75f, 15.0f, 7.5f });
+
     auto btn = Button::createWithNode(
-        ButtonBackgroundSprite::createWithNodeLabel(
-            CCSprite::createWithSpriteFrameName("GJ_bigDiamond_001.png"),
-            "Support me on Ko-fi!",
-            cw::font::gold,
-            "GJ_button_03.png"
-        ),
+        btnSpr,
         [](auto) {
             web::openLinkInBrowser("https://cwrk.cc/kofi");
         }
     );
     btn->setID("support-me-btn");
-    btn->setScale(0.375f);
+    btn->setScale(0.425f);
+    btn->setScaleMultiplier(1.125f);
 
-    addChildAtPosition(btn, Anchor::Center, {}, false);
+    addChildAtPosition(btn, Anchor::Center, { 0.0f, -10.0f });
 
-    auto wiggly = WebSprite::create({ 50.0f, 50.0f }, false);
+    auto label = BoxedLabel::create("Enjoying my work? Feel free to <cd>support</c> or <cg>commission a mod for yourself</c> through my <cp>Ko-fi page</c>!", cw::font::chat, getContentWidth() - 12.5f);
+    label->setID("label-box");
+    label->setTextScale(0.5f);
+    label->setBoxOpacity(200);
+
+    addChildAtPosition(label, Anchor::Center, { 0.0f, 12.5f });
+
+    auto wiggly = WebSprite::create({ 42.5f, 42.5f }, false);
     wiggly->setID("little-guy");
+    wiggly->setZOrder(CW_HIGHEST_Z);
+    wiggly->setVisible(false);
+
+    auto req = wiggly->getRequestInfo();
+    req.param("size", 128);
+
+    if (Loader::get()->isModLoaded("prevter.imageplus")) req.param("animated", true);
 
     wiggly->load(
-        "https://cdn.discordapp.com/emojis/1566226959132917840.webp?size=256&animated=true",
+        "https://cdn.discordapp.com/emojis/1566226959132917840.webp",
         [wiggly](WebSprite::LoadResult res) {
             if (res.isErr()) return wiggly->removeFromParent();
 
             wiggly->rescaleContainer();
+            wiggly->setVisible(true);
             wiggly->runAction(
                 CCEaseExponentialOut::create(
                     CCMoveTo::create(
                         0.375f,
-                        { wiggly->getPositionX(), 1.25f }
+                        { wiggly->getPositionX(), 12.5f }
                     )
                 )
             );
         }
     );
 
-    addChildAtPosition(wiggly, Anchor::BottomLeft, { 50.0f, -(wiggly->getScaledContentHeight()) }, false);
+    clip->addChildAtPosition(wiggly, Anchor::BottomLeft, { 50.0f, -(wiggly->getScaledContentHeight()) }, false);
 
     updateState(nullptr);
 
@@ -112,8 +162,4 @@ bool KofiSettingNodeV3::hasNonDefaultValue() const noexcept {
 
 std::shared_ptr<KofiSettingV3> KofiSettingNodeV3::getSetting() const noexcept {
     return std::static_pointer_cast<KofiSettingV3>(SettingNodeV3::getSetting());
-}
-
-$on_game(Loaded) {
-    (void)Mod::get()->registerCustomSettingType("kofi", &KofiSettingV3::parse);
 }

@@ -55,7 +55,22 @@ void WebSprite::setRequestInfo(web::WebRequest request) {
 
 void WebSprite::load(std::string url, LoadCallback callback, bool cache) {
     m_impl->callback = std::move(callback);
-    m_impl->cacheKey = cache ? url : "";
+
+    auto const formatUrl = [this](std::string base) {
+        StringBuffer url;
+        url.append(std::move(base));
+
+        auto q = true;
+
+        for (auto const& [key, value] : m_impl->request.getUrlParams()) {
+            url.append("{}{}={}", q ? "?" : "&", key, value);
+            q = false;
+        };
+
+        return url.str();
+    };
+
+    m_impl->cacheKey = cache ? formatUrl(url) : "";
 
     m_impl->task.spawn(
         loadData(std::move(url), cache),
