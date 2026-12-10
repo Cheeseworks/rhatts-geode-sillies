@@ -59,7 +59,7 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
 
     clip->addChildAtPosition(bg, Anchor::Center, { 0.0f, bg->getScaledContentHeight() * 0.2f });
 
-    auto bgGrad = CCLayerGradient::create({ 165, 82, 154, 125 }, { 51, 45, 49, 125 }, { 45.0f, 45.0f });
+    auto bgGrad = CCLayerGradient::create({ 165, 80, 150, 125 }, { 50, 40, 45, 125 }, { 45.0f, 45.0f });
     bgGrad->setAnchorPoint({ 0.5f, 0.5f });
     bgGrad->ignoreAnchorPointForPosition(false);
     bgGrad->setContentSize(clip->getContentSize());
@@ -69,16 +69,16 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
 
     clip->addChildAtPosition(bgGrad, Anchor::Center);
 
-    auto btnIcon = CCSprite::createWithSpriteFrameName("GJ_bigDiamond_001.png");
-    btnIcon->setScale(0.75f);
+    auto btnIcon = CCSprite::createWithSpriteFrameName("particle_357_001.png");
+    btnIcon->setScale(1.5f);
 
     auto btnSpr = ButtonBackgroundSprite::createWithNodeLabel(
         btnIcon,
         "Support me on Ko-fi!",
         cw::font::gold,
-        "GJ_button_03.png"
+        "GE_button_03.png"_gode
     );
-    btnSpr->setPadding(Padding{ 1.25f, 8.75f, 15.0f, 7.5f });
+    btnSpr->setPadding(Padding{ 10.0f, 8.75f, 15.0f, 7.5f });
 
     auto btn = Button::createWithNode(
         btnSpr,
