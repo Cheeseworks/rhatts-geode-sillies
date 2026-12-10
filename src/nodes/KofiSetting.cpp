@@ -113,7 +113,7 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
     wiggly->setRequestInfo(req);
 
     wiggly->load(
-        fmt::format("https://cdn.discordapp.com/emojis/1566226959132917840.{}", isImgPlus ? "webp" : "jpg"),
+        fmt::format("https://cdn.discordapp.com/emojis/1566226959132917840.{}", isImgPlus ? "webp" : "png"),
         [wiggly](WebSprite::LoadResult res) {
             if (res.isErr()) return wiggly->removeFromParent();
 
