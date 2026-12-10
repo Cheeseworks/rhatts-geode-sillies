@@ -4,11 +4,17 @@
 
 #include <Geode/Geode.hpp>
 
+#include <asp/sync/Mutex.hpp>
+
+#include <unordered_map>
+
 using namespace geode::prelude;
 using namespace cw;
 
 struct WebSprite::Impl final {
     LazySprite* spr = nullptr;
+
+    static asp::Mutex<std::unordered_map<uint64_t, ByteVector>> imageCache;
 
     CCSize size;
     bool loadingCircle = true;
@@ -66,10 +72,26 @@ void WebSprite::load(std::string url, LoadCallback callback, bool cache) {
 }
 
 WebSprite::LoadFuture WebSprite::loadData(std::string url, bool cache) {
+    std::optional<uint64_t> urlHash = std::nullopt;
+
+    if (cache) {
+        urlHash = fnv1aHash(url);
+
+        auto cacheGuard = m_impl->imageCache.lock();
+        if (auto it = cacheGuard->find(*urlHash); it != cacheGuard->end()) co_return Ok(it->second);
+    }
+
     auto req = co_await m_impl->request.get(std::move(url));
     if (req.error()) co_return Err(req.errorMessage());
 
-    co_return Ok(std::move(req).data());
+    auto data = std::move(req).data();
+
+    if (cache) {
+        auto cacheGuard = m_impl->imageCache.lock();
+        (*cacheGuard)[*urlHash] = data;
+    };
+
+    co_return Ok(std::move(data));
 }
 
 void WebSprite::cancelLoad() {

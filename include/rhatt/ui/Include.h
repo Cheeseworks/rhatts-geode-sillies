@@ -7,5 +7,6 @@
 #include "LinkButton.hpp"
 #include "utils.hpp"
 
-#include "nodes/WebSprite.hpp"
+#include "nodes/KofiSetting.hpp"
 #include "nodes/NumberInputPopup.hpp"
+#include "nodes/WebSprite.hpp"
