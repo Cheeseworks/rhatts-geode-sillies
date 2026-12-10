@@ -11,10 +11,12 @@
 using namespace geode::prelude;
 using namespace cw;
 
+namespace cw::impl {
+    static asp::Mutex<std::unordered_map<uint64_t, ByteVector>> WEB_IMG_CACHE;
+};
+
 struct WebSprite::Impl final {
     LazySprite* spr = nullptr;
-
-    static asp::Mutex<std::unordered_map<uint64_t, ByteVector>> imageCache;
 
     CCSize size;
     bool loadingCircle = true;
@@ -77,7 +79,7 @@ WebSprite::LoadFuture WebSprite::loadData(std::string url, bool cache) {
     if (cache) {
         urlHash = fnv1aHash(url);
 
-        auto cacheGuard = m_impl->imageCache.lock();
+        auto cacheGuard = impl::WEB_IMG_CACHE.lock();
         if (auto it = cacheGuard->find(*urlHash); it != cacheGuard->end()) co_return Ok(it->second);
     }
 
@@ -87,7 +89,7 @@ WebSprite::LoadFuture WebSprite::loadData(std::string url, bool cache) {
     auto data = std::move(req).data();
 
     if (cache) {
-        auto cacheGuard = m_impl->imageCache.lock();
+        auto cacheGuard = impl::WEB_IMG_CACHE.lock();
         (*cacheGuard)[*urlHash] = data;
     };
 

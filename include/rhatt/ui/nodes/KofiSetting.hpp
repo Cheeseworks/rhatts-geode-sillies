@@ -23,9 +23,6 @@ namespace cw {
 
     namespace ui {
         class KofiSettingNodeV3 final : public geode::SettingNodeV3 {
-        private:
-            geode::Button* m_button = nullptr;
-
         protected:
             void updateState(cocos2d::CCNode* invoker) override;
             void onCommit() override;

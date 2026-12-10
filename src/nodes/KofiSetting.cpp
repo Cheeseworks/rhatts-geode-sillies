@@ -53,11 +53,13 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
         }
     );
 
-    auto wiggly = WebSprite::create({ 10.0f, 10.0f }, false);
+    addChildAtPosition(btn, Anchor::Center, {}, false);
+
+    auto wiggly = WebSprite::create({ 50.0f, 50.0f }, false);
     wiggly->setID("little-guy");
 
     wiggly->load(
-        "https://cdn.discordapp.com/emojis/1566226959132917840.webp?size=96&animated=true",
+        "https://cdn.discordapp.com/emojis/1566226959132917840.webp?size=256&animated=true",
         [wiggly](WebSprite::LoadResult res) {
             if (res.isErr()) return;
 
@@ -110,6 +112,6 @@ std::shared_ptr<KofiSettingV3> KofiSettingNodeV3::getSetting() const noexcept {
     return std::static_pointer_cast<KofiSettingV3>(SettingNodeV3::getSetting());
 }
 
-$on_mod(Loaded) {
+$on_game(Loaded) {
     (void)Mod::get()->registerCustomSettingType("kofi", &KofiSettingV3::parse);
 }
