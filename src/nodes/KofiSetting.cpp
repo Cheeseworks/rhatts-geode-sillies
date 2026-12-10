@@ -52,6 +52,8 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
             web::openLinkInBrowser("https://cwrk.cc/kofi");
         }
     );
+    btn->setID("support-me-btn");
+    btn->setScale(0.375f);
 
     addChildAtPosition(btn, Anchor::Center, {}, false);
 

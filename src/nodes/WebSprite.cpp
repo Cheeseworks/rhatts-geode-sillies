@@ -3,23 +3,18 @@
 #include <rhatt/prelude.h>
 
 #include <Geode/Geode.hpp>
-
-#include <asp/sync/Mutex.hpp>
-
-#include <unordered_map>
+#include <Geode/cocos/textures/CCTextureCache.h>
+#include <Geode/utils/async.hpp>
 
 using namespace geode::prelude;
 using namespace cw;
-
-namespace cw::impl {
-    static asp::Mutex<std::unordered_map<uint64_t, ByteVector>> WEB_IMG_CACHE;
-};
 
 struct WebSprite::Impl final {
     LazySprite* spr = nullptr;
 
     CCSize size;
     bool loadingCircle = true;
+    std::string cacheKey;
 
     LoadCallback callback = nullptr;
     TaskHolder<LoadResult> task;
@@ -60,6 +55,7 @@ void WebSprite::setRequestInfo(web::WebRequest request) {
 
 void WebSprite::load(std::string url, LoadCallback callback, bool cache) {
     m_impl->callback = std::move(callback);
+    m_impl->cacheKey = cache ? url : "";
 
     m_impl->task.spawn(
         loadData(std::move(url), cache),
@@ -68,32 +64,39 @@ void WebSprite::load(std::string url, LoadCallback callback, bool cache) {
 
             m_impl->imgData = std::move(res).unwrap();
 
+            if (m_impl->imgData.empty() && !m_impl->cacheKey.empty()) {
+                auto texture = static_cast<CCTexture2D*>(
+                    CCTextureCache::get()->m_pTextures->objectForKey(m_impl->cacheKey)
+                );
+
+                if (!texture) {
+                    if (m_impl->callback) m_impl->callback(Err("cached texture is no longer available"));
+                    return;
+                };
+
+                if (!m_impl->spr->initWithTexture(texture) && m_impl->callback) m_impl->callback(Err("failed to initialize sprite from cached texture"));
+
+                return;
+            };
+
             m_impl->spr->loadFromData(m_impl->imgData);
         }
     );
 }
 
 WebSprite::LoadFuture WebSprite::loadData(std::string url, bool cache) {
-    std::optional<uint64_t> urlHash = std::nullopt;
-
     if (cache) {
-        urlHash = fnv1aHash(url);
+        auto textureCached = *co_await async::waitForMainThread([key = url] {
+            return CCTextureCache::get()->m_pTextures->objectForKey(key);
+        });
 
-        auto cacheGuard = impl::WEB_IMG_CACHE.lock();
-        if (auto it = cacheGuard->find(*urlHash); it != cacheGuard->end()) co_return Ok(it->second);
+        if (textureCached) co_return Ok(ByteVector{});
     }
 
     auto req = co_await m_impl->request.get(std::move(url));
     if (req.error()) co_return Err(req.errorMessage());
 
-    auto data = std::move(req).data();
-
-    if (cache) {
-        auto cacheGuard = impl::WEB_IMG_CACHE.lock();
-        (*cacheGuard)[*urlHash] = data;
-    };
-
-    co_return Ok(std::move(data));
+    co_return Ok(std::move(req).data());
 }
 
 void WebSprite::cancelLoad() {
@@ -116,6 +119,12 @@ void WebSprite::resetImage() {
     m_impl->spr->setLoadCallback([this](Result<> res) {
         if (m_impl->callback) {
             if (res.isErr()) return m_impl->callback(std::move(res).asErr());
+            if (!m_impl->cacheKey.empty()) {
+                CCTextureCache::get()->m_pTextures->setObject(
+                    m_impl->spr->getTexture(),
+                    m_impl->cacheKey
+                );
+            }
             m_impl->callback(Ok(m_impl->imgData));
         };
     });

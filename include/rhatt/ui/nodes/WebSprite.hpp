@@ -29,6 +29,7 @@ namespace cw::ui {
 
         void load(std::string url, LoadCallback callback, bool cache = true);
 
+        // Returns an empty byte vector when the URL is already present in the texture cache.
         LoadFuture loadData(std::string url, bool cache = true);
 
         void cancelLoad();
