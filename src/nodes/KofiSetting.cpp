@@ -105,12 +105,15 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
     wiggly->setVisible(false);
 
     auto req = wiggly->getRequestInfo();
-    req.param("size", 128);
+    req.param("size", 256);
 
-    if (Loader::get()->isModLoaded("prevter.imageplus")) req.param("animated", true);
+    auto isImgPlus = Loader::get()->isModLoaded("prevter.imageplus");
+    if (isImgPlus) req.param("animated", true);
+
+    wiggly->setRequestInfo(req);
 
     wiggly->load(
-        "https://cdn.discordapp.com/emojis/1566226959132917840.webp",
+        fmt::format("https://cdn.discordapp.com/emojis/1566226959132917840.{}", isImgPlus ? "webp" : "jpg"),
         [wiggly](WebSprite::LoadResult res) {
             if (res.isErr()) return wiggly->removeFromParent();
 
