@@ -92,7 +92,7 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
 
     addChildAtPosition(btn, Anchor::Center, { 0.0f, -10.0f });
 
-    auto label = BoxedLabel::create("Enjoying my work? Feel free to <cd>support</c> or <cg>commission a mod for yourself</c> through my <cp>Ko-fi page</c>!", cw::font::chat, getContentWidth() - 12.5f);
+    auto label = BoxedLabel::create("Enjoying my work? Feel free to <cd>support me</c> or <cg>commission a mod for yourself</c> through my <cp>Ko-fi page</c>!", cw::font::chat, getContentWidth() - 12.5f);
     label->setID("label-box");
     label->setTextScale(0.5f);
     label->setBoxOpacity(200);
