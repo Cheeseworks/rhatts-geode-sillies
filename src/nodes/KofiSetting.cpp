@@ -69,16 +69,18 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
 
     clip->addChildAtPosition(bgGrad, Anchor::Center);
 
-    auto btnIcon = CCSprite::createWithSpriteFrameName("particle_357_001.png");
-    btnIcon->setScale(1.5f);
-
     auto btnSpr = ButtonBackgroundSprite::createWithNodeLabel(
-        btnIcon,
+        CCSprite::createWithSpriteFrameName("particle_357_001.png"),
         "Support me on Ko-fi!",
         cw::font::gold,
         "GE_button_03.png"_gode
     );
-    btnSpr->setPadding(Padding{ 10.0f, 8.75f, 15.0f, 7.5f });
+    btnSpr->setPadding(Padding{ 12.5f, 6.75f, 15.0f, 6.75f });
+    btnSpr->setNodeScale(1.75f);
+    btnSpr->setLabelScale(0.425f);
+
+    btnSpr->getBG()->getLayout<AxisLayout>()->setAxisAlignment(AxisAlignment::Start);
+    btnSpr->getBG()->updateLayout();
 
     auto btn = Button::createWithNode(
         btnSpr,
@@ -87,7 +89,7 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
         }
     );
     btn->setID("support-me-btn");
-    btn->setScale(0.425f);
+    btn->setScale(0.5f);
     btn->setScaleMultiplier(1.125f);
 
     addChildAtPosition(btn, Anchor::Center, { 0.0f, -10.0f });
