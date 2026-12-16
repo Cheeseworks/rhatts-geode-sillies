@@ -44,6 +44,9 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
     setContentHeight(getContentHeight() * 1.675f);
     updateLayout();
 
+    getNameMenu()->setVisible(false);
+    getButtonMenu()->setVisible(false);
+
     auto clip = CCClippingNode::create(getChildByType<CCLayerColor>());
     clip->setAnchorPoint({ 0.5f, 0.5f });
     clip->setContentSize(getContentSize());
@@ -81,6 +84,8 @@ bool KofiSettingNodeV3::init(std::shared_ptr<KofiSettingV3> setting, float width
 
     btnSpr->getBG()->getLayout<AxisLayout>()->setAxisAlignment(AxisAlignment::Start);
     btnSpr->getBG()->updateLayout();
+
+    btnSpr->getLabel()->setPositionY(btnSpr->getLabel()->getPositionY() + 2.5f);
 
     auto btn = Button::createWithNode(
         btnSpr,
