@@ -29,7 +29,6 @@ namespace cw {
 
     protected:
         DelegateDirector();
-        ~DelegateDirector();
 
         void loadLevelsFinished(cocos2d::CCArray* levels, const char* key, int) override;
         void loadLevelsFailed(const char* key, int) override;
