@@ -1,10 +1,10 @@
 #include <rhatt/ui/nodes/WebSprite.hpp>
 
-#include <rhatt/prelude.h>
+#include <rhatt/util/WebRes.hpp>
 
-#include <Geode/Geode.hpp>
-#include <Geode/cocos/textures/CCTextureCache.h>
 #include <Geode/utils/async.hpp>
+
+#include <Geode/cocos/textures/CCTextureCache.h>
 
 using namespace geode::prelude;
 using namespace cw;

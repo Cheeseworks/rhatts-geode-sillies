@@ -1,9 +1,5 @@
 #include <rhatt/util/strings.hpp>
 
-#include <rhatt/prelude.h>
-
-#include <Geode/Geode.hpp>
-
 using namespace geode::prelude;
 using namespace cw;
 

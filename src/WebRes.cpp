@@ -1,13 +1,9 @@
 #include <rhatt/util/WebRes.hpp>
 
-#include <rhatt/prelude.h>
-
-#include <Geode/Geode.hpp>
+#include <Geode/loader/Mod.hpp>
 
 using namespace geode::prelude;
 using namespace cw;
-
-static constexpr auto WEB_BASEURL_TEST = ""_api;
 
 Result<WebRes> json::Serialize<WebRes>::fromJson(json::Value const& value) {
     GEODE_UNWRAP_INTO(std::string error, value["error"].asString());

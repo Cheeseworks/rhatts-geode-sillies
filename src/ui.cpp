@@ -1,10 +1,11 @@
 #include <rhatt/ui/utils.hpp>
 
-#include <rhatt/prelude.h>
-
-#include <Geode/Geode.hpp>
-
+#include <Geode/ui/MDPopup.hpp>
 #include <Geode/ui/GeodeUI.hpp>
+
+#include <Geode/utils/web.hpp>
+
+#include <Geode/binding/GJUserScore.hpp>
 
 using namespace geode::prelude;
 

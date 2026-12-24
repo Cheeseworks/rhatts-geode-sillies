@@ -1,8 +1,10 @@
 #include <rhatt/ui/nodes/NumberInputPopup.hpp>
 
-#include <rhatt/prelude.h>
+#include <rhatt/util/strings.hpp>
 
-#include <Geode/Geode.hpp>
+#include <Geode/ui/SliderNode.hpp>
+
+#include <Geode/binding/ButtonSprite.hpp>
 
 using namespace geode::prelude;
 using namespace cw;

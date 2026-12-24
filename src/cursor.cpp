@@ -1,8 +1,7 @@
 #include <rhatt/util/cursor.hpp>
 
-#include <rhatt/prelude.h>
-
-#include <Geode/Geode.hpp>
+#include <Geode/binding/PlatformToolbox.hpp>
+#include <Geode/binding/GameManager.hpp>
 
 using namespace geode::prelude;
 using namespace cw;

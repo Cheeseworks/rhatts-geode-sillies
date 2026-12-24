@@ -1,8 +1,13 @@
 #include <rhatt/util/DelegateDirector.hpp>
 
-#include <rhatt/prelude.h>
+#include <rhatt/util/strings.hpp>
 
-#include <Geode/Geode.hpp>
+#include <Geode/loader/Log.hpp>
+
+#include <Geode/binding/GameLevelManager.hpp>
+#include <Geode/binding/GJSearchObject.hpp>
+#include <Geode/binding/GJGameLevel.hpp>
+#include <Geode/binding/GJUserScore.hpp>
 
 using namespace geode::prelude;
 using namespace cw;

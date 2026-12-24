@@ -1,8 +1,20 @@
 #include <rhatt/ui/nodes/KofiSetting.hpp>
 
-#include <rhatt/prelude.h>
+#include <rhatt/ns.hpp>
 
-#include <Geode/Geode.hpp>
+#include <rhatt/ui/consts.hpp>
+
+#include <rhatt/ui/nodes/WebSprite.hpp>
+
+#include <rhatt/util/rng.hpp>
+#include <rhatt/util/strings.hpp>
+
+#include <Geode/ui/BoxedLabel.hpp>
+#include <Geode/ui/ButtonBackgroundSprite.hpp>
+
+#include <Geode/utils/web.hpp>
+
+#include <Geode/cocos/misc_nodes/CCClippingNode.h>
 
 using namespace geode::prelude;
 using namespace cw;
