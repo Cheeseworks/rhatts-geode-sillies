@@ -9,8 +9,7 @@
 using namespace geode::prelude;
 using namespace cw;
 
-class NumberInputPopup::Impl final {
-public:
+struct NumberInputPopup::Impl final {
     SubmitCallback m_callback = nullptr;
 
     TextInput* m_input = nullptr;

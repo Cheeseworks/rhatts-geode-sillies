@@ -10,7 +10,7 @@
 
 namespace cw::ui {
     class NumberInputPopup final : public geode::Popup {
-        class Impl;
+        struct Impl;
         std::unique_ptr<Impl> m_impl;
 
     protected:

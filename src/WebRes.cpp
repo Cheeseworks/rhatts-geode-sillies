@@ -24,7 +24,15 @@ json::Value json::Serialize<WebRes>::toJson(WebRes const& value) {
     return obj;
 }
 
-WebRes::WebRes(json::Value payload, std::string error, uint16_t code) : m_payload(std::move(payload)), m_error(std::move(error)), m_code(code) {}
+struct WebRes::Impl final {
+    json::Value payload;
+    std::string error;
+
+    uint16_t code = 200;
+};
+
+WebRes::WebRes(json::Value payload, std::string error, uint16_t code) : m_impl(std::make_unique<Impl>(std::move(payload), std::move(error), code)) {}
+WebRes::~WebRes() = default;
 
 WebRes request::parse(web::WebResponse const& res) {
     auto const fallback = [&res](std::string err) {
@@ -67,29 +75,29 @@ web::WebRequest request::setBytes(geode::utils::web::WebRequest other, ByteVecto
 }
 
 json::Value& WebRes::getPayloadValue() & noexcept {
-    return m_payload;
+    return m_impl->payload;
 }
 
 json::Value&& WebRes::getPayloadValue() && noexcept {
-    return std::move(m_payload);
+    return std::move(m_impl->payload);
 }
 
 json::Value const& WebRes::getPayloadValue() const& noexcept {
-    return m_payload;
+    return m_impl->payload;
 }
 
 ZStringView WebRes::getError() const noexcept {
-    return m_error;
+    return m_impl->error;
 }
 
 uint16_t WebRes::getCode() const noexcept {
-    return m_code;
+    return m_impl->code;
 }
 
 bool WebRes::isOk() const noexcept {
-    return !m_payload.isNull() && m_error.empty();
+    return !m_impl->payload.isNull() && m_impl->error.empty();
 }
 
 bool WebRes::isErr() const noexcept {
-    return m_payload.isNull() || m_code >= 400 || !m_error.empty();
+    return m_impl->payload.isNull() || m_impl->code >= 400 || !m_impl->error.empty();
 }

@@ -24,16 +24,13 @@ namespace cw {
         using UserListCallback = geode::Function<void(geode::Result<geode::cocos::CCArrayExt<GJUserScore>>)>;
 
     private:
-        geode::utils::StringMap<LevelCallback> m_levelCallbacks;
-        geode::utils::StringMap<UserCallback> m_userCallbacks;
-
-        geode::utils::StringMap<LevelListCallback> m_levelListCallbacks;
-        std::unordered_map<UserListType, UserListCallback> m_userListCallbacks;
-
-        std::unordered_map<int, std::vector<LevelCallback>> m_levelDownloadCallbacks;
-        std::unordered_map<int, std::vector<UserCallback>> m_userIDCallbacks;
+        struct Impl;
+        std::unique_ptr<Impl> m_impl;
 
     protected:
+        DelegateDirector();
+        ~DelegateDirector();
+
         void loadLevelsFinished(cocos2d::CCArray* levels, const char* key, int) override;
         void loadLevelsFailed(const char* key, int) override;
 

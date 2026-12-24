@@ -12,32 +12,46 @@
 using namespace geode::prelude;
 using namespace cw;
 
+struct DelegateDirector::Impl final {
+    geode::utils::StringMap<LevelCallback> levelCallbacks;
+    geode::utils::StringMap<UserCallback> userCallbacks;
+
+    geode::utils::StringMap<LevelListCallback> levelListCallbacks;
+    std::unordered_map<UserListType, UserListCallback> userListCallbacks;
+
+    std::unordered_map<int, std::vector<LevelCallback>> levelDownloadCallbacks;
+    std::unordered_map<int, std::vector<UserCallback>> userIDCallbacks;
+};
+
+DelegateDirector::DelegateDirector() : m_impl(std::make_unique<Impl>()) {}
+DelegateDirector::~DelegateDirector() = default;
+
 void DelegateDirector::loadLevelsFinished(CCArray* search, const char* key, int) {
     GameLevelManager::sharedState()->m_levelManagerDelegate = nullptr;
 
     log::trace("Received finished request with key {}", key);
 
-    if (auto const it = m_levelCallbacks.find(key); it != m_levelCallbacks.end()) {
+    if (auto const it = m_impl->levelCallbacks.find(key); it != m_impl->levelCallbacks.end()) {
         auto array = search->asExt<GJGameLevel>();
         if (array.empty()) return it->second(Err("No results found"));
 
         it->second(Ok(array[0]));
-        m_levelCallbacks.erase(it);
+        m_impl->levelCallbacks.erase(it);
 
         log::debug("Cleaned up level callback entry for key {}", key);
 
-    } else if (auto const it = m_userCallbacks.find(key); it != m_userCallbacks.end()) {
+    } else if (auto const it = m_impl->userCallbacks.find(key); it != m_impl->userCallbacks.end()) {
         auto array = search->asExt<GJUserScore>();
         if (array.empty()) return it->second(Err("No results found"));
 
         it->second(Ok(array[0]));
-        m_userCallbacks.erase(it);
+        m_impl->userCallbacks.erase(it);
 
         log::debug("Cleaned up user callback entry for key {}", key);
 
-    } else if (auto const it = m_levelListCallbacks.find(key); it != m_levelListCallbacks.end()) {
+    } else if (auto const it = m_impl->levelListCallbacks.find(key); it != m_impl->levelListCallbacks.end()) {
         it->second(Ok(search->asExt<GJGameLevel>()));
-        m_levelListCallbacks.erase(it);
+        m_impl->levelListCallbacks.erase(it);
 
         log::debug("Cleaned up level list callback entry for key {}", key);
     };
@@ -48,21 +62,21 @@ void DelegateDirector::loadLevelsFailed(const char* key, int) {
 
     log::warn("Received failed request with key {}", key);
 
-    if (auto const it = m_levelCallbacks.find(key); it != m_levelCallbacks.end()) {
+    if (auto const it = m_impl->levelCallbacks.find(key); it != m_impl->levelCallbacks.end()) {
         it->second(Err("Request failed"));
-        m_levelCallbacks.erase(it);
+        m_impl->levelCallbacks.erase(it);
 
         log::debug("Cleaned up level callback entry for key {}", key);
 
-    } else if (auto const it = m_userCallbacks.find(key); it != m_userCallbacks.end()) {
+    } else if (auto const it = m_impl->userCallbacks.find(key); it != m_impl->userCallbacks.end()) {
         it->second(Err("Request failed"));
-        m_userCallbacks.erase(it);
+        m_impl->userCallbacks.erase(it);
 
         log::debug("Cleaned up user callback entry for key {}", key);
 
-    } else if (auto const it = m_levelListCallbacks.find(key); it != m_levelListCallbacks.end()) {
+    } else if (auto const it = m_impl->levelListCallbacks.find(key); it != m_impl->levelListCallbacks.end()) {
         it->second(Err("Request failed"));
-        m_levelListCallbacks.erase(it);
+        m_impl->levelListCallbacks.erase(it);
 
         log::debug("Cleaned up level list callback entry for key {}", key);
     };
@@ -73,11 +87,11 @@ void DelegateDirector::levelDownloadFinished(GJGameLevel* level) {
 
     log::trace("Received finished level download request for level ID {}", level->m_levelID);
 
-    if (auto const it = m_levelDownloadCallbacks.find(level->m_levelID); it != m_levelDownloadCallbacks.end()) {
+    if (auto const it = m_impl->levelDownloadCallbacks.find(level->m_levelID); it != m_impl->levelDownloadCallbacks.end()) {
         if (it->second.empty()) return log::error("No callbacks found for level ID {}", level->m_levelID);
 
         for (auto& cb : it->second) cb(Ok(level));
-        m_levelDownloadCallbacks.erase(it);
+        m_impl->levelDownloadCallbacks.erase(it);
 
         log::debug("Cleared callback list for level ID {}", level->m_levelID);
     };
@@ -94,11 +108,11 @@ void DelegateDirector::getUserInfoFinished(GJUserScore* score) {
 
     log::trace("Received finished request for account ID {}", score->m_accountID);
 
-    if (auto const it = m_userIDCallbacks.find(score->m_accountID); it != m_userIDCallbacks.end()) {
+    if (auto const it = m_impl->userIDCallbacks.find(score->m_accountID); it != m_impl->userIDCallbacks.end()) {
         if (it->second.empty()) return log::error("No callbacks found for account ID {}", score->m_accountID);
 
         for (auto& cb : it->second) cb(Ok(score));
-        m_userIDCallbacks.erase(it);
+        m_impl->userIDCallbacks.erase(it);
 
         log::debug("Cleared callback list for account ID {}", score->m_accountID);
     };
@@ -109,11 +123,11 @@ void DelegateDirector::getUserInfoFailed(int id) {
 
     log::warn("Received failed request for account ID {}", id);
 
-    if (auto const it = m_userIDCallbacks.find(id); it != m_userIDCallbacks.end()) {
+    if (auto const it = m_impl->userIDCallbacks.find(id); it != m_impl->userIDCallbacks.end()) {
         if (it->second.empty()) return log::error("No callbacks found for account ID {}", id);
 
         for (auto& cb : it->second) cb(Err("Request failed"));
-        m_userIDCallbacks.erase(it);
+        m_impl->userIDCallbacks.erase(it);
 
         log::debug("Cleared callback list for account ID {}", id);
     };
@@ -125,9 +139,9 @@ void DelegateDirector::userInfoChanged(GJUserScore* score) {
 void DelegateDirector::getUserListFinished(CCArray* scores, UserListType type) {
     GameLevelManager::sharedState()->m_userListDelegate = nullptr;
 
-    if (auto const it = m_userListCallbacks.find(type); it != m_userListCallbacks.end()) {
+    if (auto const it = m_impl->userListCallbacks.find(type); it != m_impl->userListCallbacks.end()) {
         it->second(Ok(scores->asExt<GJUserScore>()));
-        m_userListCallbacks.erase(it);
+        m_impl->userListCallbacks.erase(it);
 
         log::debug("Cleared callback for user list for type {}", (int)type);
     };
@@ -136,9 +150,9 @@ void DelegateDirector::getUserListFinished(CCArray* scores, UserListType type) {
 void DelegateDirector::getUserListFailed(UserListType type, GJErrorCode errorType) {
     GameLevelManager::sharedState()->m_userListDelegate = nullptr;
 
-    if (auto const it = m_userListCallbacks.find(type); it != m_userListCallbacks.end()) {
+    if (auto const it = m_impl->userListCallbacks.find(type); it != m_impl->userListCallbacks.end()) {
         it->second(Err("Request failed with code {}", (int)errorType));
-        m_userListCallbacks.erase(it);
+        m_impl->userListCallbacks.erase(it);
 
         log::debug("Cleared callback for user list for type {}", (int)type);
     };
@@ -151,7 +165,7 @@ void DelegateDirector::searchLevel(int levelID, LevelCallback callback) {
     auto glm = GameLevelManager::sharedState();
 
     auto obj = GJSearchObject::create(SearchType::Search, cw::fmtNum(levelID));
-    m_levelCallbacks[obj->getKey()] = std::move(callback);
+    m_impl->levelCallbacks[obj->getKey()] = std::move(callback);
 
     log::trace("Registered level callback with key '{}'", obj->getKey());
 
@@ -163,7 +177,7 @@ void DelegateDirector::searchUser(std::string username, UserCallback callback) {
     auto glm = GameLevelManager::sharedState();
 
     auto obj = GJSearchObject::create(SearchType::Users, std::move(username));
-    m_userCallbacks[obj->getKey()] = std::move(callback);
+    m_impl->userCallbacks[obj->getKey()] = std::move(callback);
 
     log::trace("Registered user callback with key '{}'", obj->getKey());
 
@@ -177,7 +191,7 @@ void DelegateDirector::searchUserLevels(int userID, int page, LevelListCallback 
     auto obj = GJSearchObject::create(SearchType::UsersLevels, cw::fmtNum(userID));
     obj->m_page = page;
 
-    m_levelListCallbacks[obj->getKey()] = std::move(callback);
+    m_impl->levelListCallbacks[obj->getKey()] = std::move(callback);
 
     log::trace("Registered level list callback with key '{}'", obj->getKey());
 
@@ -192,7 +206,7 @@ void DelegateDirector::getUserList(UserListType type, UserListCallback callback)
         if (auto ext = saved->asExt<GJGameLevel>(); !ext.empty()) return callback(Ok(ext));
     };
 
-    m_userListCallbacks[type] = std::move(callback);
+    m_impl->userListCallbacks[type] = std::move(callback);
 
     log::trace("Set user list callback with type {}", (int)type);
 
@@ -205,7 +219,7 @@ void DelegateDirector::downloadLevel(int levelID, LevelCallback callback) {
 
     if (auto saved = glm->getSavedLevel(levelID)) return callback(Ok(saved));
 
-    m_levelDownloadCallbacks[levelID].push_back(std::move(callback));
+    m_impl->levelDownloadCallbacks[levelID].push_back(std::move(callback));
 
     log::trace("Pushed level download callback for level ID '{}'", levelID);
 
@@ -216,7 +230,7 @@ void DelegateDirector::downloadLevel(int levelID, LevelCallback callback) {
 void DelegateDirector::searchUserByID(int accountID, UserCallback callback) {
     auto glm = GameLevelManager::sharedState();
 
-    m_userIDCallbacks[accountID].push_back(std::move(callback));
+    m_impl->userIDCallbacks[accountID].push_back(std::move(callback));
 
     log::trace("Pushed user ID callback for account ID '{}'", accountID);
 

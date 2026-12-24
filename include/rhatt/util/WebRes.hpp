@@ -17,24 +17,23 @@ namespace cw {
     namespace url {
         static constexpr auto apiBase = CW_WEB_BASEURL;
 
-        inline std::string apiEndpoint(std::string_view path) {
+        inline std::string apiEndpoint(std::string_view path = "") {
             return fmt::format("{}/api{}", apiBase, path);
         }
     };
 
     struct WebRes final {
     private:
-        json::Value m_payload;
-        std::string m_error;
-
-        uint16_t m_code = 200;
+        struct Impl;
+        std::shared_ptr<Impl> m_impl;
 
     public:
         WebRes(json::Value payload = std::nullptr_t(), std::string error = "", uint16_t code = 200);
+        ~WebRes();
 
-        template <class T>
+        template <typename T>
         geode::Result<T> getPayload() const {
-            return m_payload.as<T>();
+            return getPayloadValue().as<T>();
         }
 
         json::Value& getPayloadValue() & noexcept;
@@ -59,7 +58,7 @@ namespace cw {
 
 template <geode::utils::string::ConstexprString Lit>
 constexpr auto operator""_url() {
-    return cw::str::internal::join<CW_WEB_BASEURL, '\0', Lit>();
+    return cw::str::internal::join<cw::url::apiBase, '\0', Lit>();
 }
 
 template <geode::utils::string::ConstexprString Lit>
