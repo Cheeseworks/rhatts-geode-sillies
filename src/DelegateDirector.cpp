@@ -32,19 +32,19 @@ void DelegateDirector::loadLevelsFinished(CCArray* search, const char* key, int)
     log::trace("Received finished request with key {}", key);
 
     if (auto const it = m_impl->levelCallbacks.find(key); it != m_impl->levelCallbacks.end()) {
-        auto array = search->asExt<GJGameLevel>();
+        auto const array = search->asExt<GJGameLevel>();
         if (array.empty()) return it->second(Err("No results found"));
 
-        it->second(Ok(array[0]));
+        it->second(Ok(array.front()));
         m_impl->levelCallbacks.erase(it);
 
         log::debug("Cleaned up level callback entry for key {}", key);
 
     } else if (auto const it = m_impl->userCallbacks.find(key); it != m_impl->userCallbacks.end()) {
-        auto array = search->asExt<GJUserScore>();
+        auto const array = search->asExt<GJUserScore>();
         if (array.empty()) return it->second(Err("No results found"));
 
-        it->second(Ok(array[0]));
+        it->second(Ok(array.front()));
         m_impl->userCallbacks.erase(it);
 
         log::debug("Cleaned up user callback entry for key {}", key);
@@ -134,6 +134,7 @@ void DelegateDirector::getUserInfoFailed(int id) {
 }
 
 void DelegateDirector::userInfoChanged(GJUserScore* score) {
+    // idk yet
 }
 
 void DelegateDirector::getUserListFinished(CCArray* scores, UserListType type) {
@@ -159,6 +160,7 @@ void DelegateDirector::getUserListFailed(UserListType type, GJErrorCode errorTyp
 }
 
 void DelegateDirector::userListChanged(CCArray* scores, UserListType type) {
+    // idk yet
 }
 
 void DelegateDirector::searchLevel(int levelID, LevelCallback callback) {
@@ -229,6 +231,8 @@ void DelegateDirector::downloadLevel(int levelID, LevelCallback callback) {
 
 void DelegateDirector::searchUserByID(int accountID, UserCallback callback) {
     auto glm = GameLevelManager::sharedState();
+
+    if (auto saved = glm->userInfoForAccountID(accountID)) return callback(Ok(saved));
 
     m_impl->userIDCallbacks[accountID].push_back(std::move(callback));
 

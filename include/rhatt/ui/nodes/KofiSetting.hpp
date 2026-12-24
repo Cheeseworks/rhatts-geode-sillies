@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../../ns.hpp"
+
 #include <Geode/loader/Setting.hpp>
 
 namespace cw {
@@ -8,11 +10,11 @@ namespace cw {
         static geode::Result<std::shared_ptr<SettingV3>> parse(
             std::string key,
             std::string modID,
-            matjson::Value const& json
+            json::Value const& json
         );
 
-        bool load(matjson::Value const& json) override;
-        bool save(matjson::Value& json) const override;
+        bool load(json::Value const& json) override;
+        bool save(json::Value& json) const override;
 
         bool isDefaultValue() const noexcept override;
 

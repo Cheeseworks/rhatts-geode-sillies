@@ -19,7 +19,7 @@
 using namespace geode::prelude;
 using namespace cw;
 
-Result<std::shared_ptr<SettingV3>> KofiSettingV3::parse(std::string key, std::string modID, matjson::Value const& json) {
+Result<std::shared_ptr<SettingV3>> KofiSettingV3::parse(std::string key, std::string modID, cw::json::Value const& json) {
     auto res = std::make_shared<KofiSettingV3>();
     auto root = checkJson(json, "KofiSettingV3");
 
@@ -32,11 +32,11 @@ Result<std::shared_ptr<SettingV3>> KofiSettingV3::parse(std::string key, std::st
     return root.ok(std::static_pointer_cast<SettingV3>(res));
 }
 
-bool KofiSettingV3::load(matjson::Value const&) {
+bool KofiSettingV3::load(cw::json::Value const&) {
     return true;
 }
 
-bool KofiSettingV3::save(matjson::Value&) const {
+bool KofiSettingV3::save(cw::json::Value&) const {
     return true;
 }
 

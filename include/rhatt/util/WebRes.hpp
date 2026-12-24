@@ -7,7 +7,6 @@
 #include "../util.hpp"
 
 #include "strings.hpp"
-#include "serializer.hpp"
 
 #include <Geode/utils/web.hpp>
 
@@ -68,6 +67,6 @@ constexpr auto operator""_api() {
 
 template <>
 struct cw::json::Serialize<cw::WebRes> final {
-    static geode::Result<cw::WebRes> fromJson(cw::json::Value const& value);
-    static cw::json::Value toJson(cw::WebRes const& value);
+    static geode::Result<cw::WebRes> fromJson(Value const& value);
+    static Value toJson(cw::WebRes const& value);
 };
