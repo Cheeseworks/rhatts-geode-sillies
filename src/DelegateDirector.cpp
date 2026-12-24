@@ -24,6 +24,7 @@ struct DelegateDirector::Impl final {
 };
 
 DelegateDirector::DelegateDirector() : m_impl(std::make_unique<Impl>()) {}
+DelegateDirector::~DelegateDirector() = default;
 
 void DelegateDirector::loadLevelsFinished(CCArray* search, const char* key, int) {
     GameLevelManager::sharedState()->m_levelManagerDelegate = nullptr;

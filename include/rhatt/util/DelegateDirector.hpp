@@ -17,6 +17,8 @@
 
 namespace cw {
     class DelegateDirector final : public base::Singleton<DelegateDirector>, public LevelManagerDelegate, public LevelDownloadDelegate, public UserInfoDelegate, public UserListDelegate {
+        friend class base::Singleton<DelegateDirector>;
+
         using LevelCallback = geode::Function<void(geode::Result<geode::Ref<GJGameLevel>>)>;
         using UserCallback = geode::Function<void(geode::Result<geode::Ref<GJUserScore>>)>;
 
@@ -29,6 +31,7 @@ namespace cw {
 
     protected:
         DelegateDirector();
+        ~DelegateDirector();
 
         void loadLevelsFinished(cocos2d::CCArray* levels, const char* key, int) override;
         void loadLevelsFailed(const char* key, int) override;
